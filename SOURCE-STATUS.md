@@ -1,6 +1,6 @@
 # Requested reading list: source and rights audit
 
-The requested reading list contains **51 new titles**, plus the existing La Vita Nuova: **52 unique works**. All **38** reading-list works with reusable complete English editions are included, and the Library now holds **89 complete English editions** after adding verified Project Gutenberg public-domain classics. The remaining **14** reading-list works are not accompanied by excerpts, summaries, generated covers, or protected mirrors.
+The original reading list contains **52 unique works**. The library includes **38** in complete English editions. The other **14** remain unavailable as complete works in verified reusable translations. The full catalog, including additions beyond that list, is in [data/library.json](data/library.json).
 
 ## Complete local editions
 
@@ -93,6 +93,15 @@ The requested reading list contains **51 new titles**, plus the existing La Vita
 - **The Willows** — Algernon Blackwood: Public domain in the USA; [https://www.gutenberg.org/ebooks/11438](https://www.gutenberg.org/ebooks/11438).
 - **The Yellow Wallpaper** — Charlotte Perkins Gilman: Public domain in the USA · Project Gutenberg #1952; [https://www.gutenberg.org/ebooks/1952](https://www.gutenberg.org/ebooks/1952).
 - **The Young Tsar** — Leo Tolstoy: Public-domain source text · CC0 edition contributions; [Standard Ebooks](https://standardebooks.org/ebooks/leo-tolstoy/short-fiction/various-translators).
+
+### Christian classics
+
+These U.S. public-domain reading texts retain the prose, verse and section headings. They omit the source editions’ footnotes, illustrations and publication matter. The page estimates use 250 words per page.
+
+- **Confessions** by Augustine of Hippo. J. G. Pilkington’s translation in [Nicene and Post-Nicene Fathers, series 1, volume 1](https://ccel.org/s/schaff/npnf101/cache/npnf101.html3) (New York, 1886), via [He Lives](https://helives.dev/dl/augustine-confessions.toml). The 13 books keep their numbers. The translator’s preface and Augustine’s retrospective follow them.
+- **Summa Theologica, First Part** by Thomas Aquinas. The Fathers of the English Dominican Province translation from [CCEL](https://www.ccel.org/ccel/aquinas/summa.xml), which marks the Benziger text public domain, via [He Lives](https://helives.dev/dl/thomas-aquinas-summa-prima-pars.toml). Parts 1 through 119 match the questions. Question 114’s final heading follows CCEL’s article ID `FP_Q114_A5`, correcting a second “Article 4” in its title.
+- **Selections from the Writings of Kierkegaard** by Søren Kierkegaard. L. M. Hollander’s introduction and all five selections from the [University of Texas Bulletin, no. 2326](https://www.gutenberg.org/ebooks/60333) (Austin, 1923). The anthology includes only part of *Fear and Trembling*.
+- **Sermons on Several Occasions, Vol. I** by John Wesley. [The Works of the Rev. John Wesley, volume 1](https://www.gutenberg.org/ebooks/59743) (Bristol, 1771). Parts 1 through 16 match the sermons. Charles Wesley preached Sermon III. John Wesley’s address to the reader and preface follow Sermon XVI. His asterisks mark passages for special attention.
 
 ## Not imported: permission or translation rights unavailable
 

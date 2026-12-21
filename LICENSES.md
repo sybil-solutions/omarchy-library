@@ -124,6 +124,10 @@ From the USFM editions at eBible.org, built by `tools/fetch_world.sh`. Footnotes
 
 The Indonesian and Urdu editions may not be sold; the Urdu one may not be altered. This plugin is free and prints their words as published, which those licences allow. Check them before any commercial use.
 
+## Christian classics
+
+The Augustine, Aquinas, Kierkegaard and Wesley texts are public domain in the United States. [Source notes](SOURCE-STATUS.md#christian-classics) identify each edition and translator. The four new covers are original designs typeset in Literata and released under the repository’s MIT license.
+
 ## Literata
 
 Copyright 2022 The Literata Project Authors (https://github.com/googlefonts/literata).

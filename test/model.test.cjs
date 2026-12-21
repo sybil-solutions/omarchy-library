@@ -20,13 +20,13 @@ function loadModel() {
   return sandbox.Model;
 }
 
-test("all 90 public-domain editions are complete plugin data", () => {
+test("all 94 editions are complete plugin data", () => {
   const M = loadModel();
   const shelf = read("data/library.json");
-  assert.equal(M.CANON.length, 90);
-  assert.equal(shelf.books.length, 90);
-  assert.equal(M.TRANSLATIONS.length, 90);
-  assert.equal(new Set(shelf.books.map((book) => book.id)).size, 90);
+  assert.equal(M.CANON.length, 94);
+  assert.equal(shelf.books.length, 94);
+  assert.equal(M.TRANSLATIONS.length, 94);
+  assert.equal(new Set(shelf.books.map((book) => book.id)).size, 94);
   for (const row of shelf.books) {
     const book = read(`data/${row.id}/all.json`);
     assert.equal(M.hasBook(book, row.book), true, row.book);
@@ -35,6 +35,27 @@ test("all 90 public-domain editions are complete plugin data", () => {
     assert.equal(M.chapterCount(book, row.book), row.parts, row.book);
     assert.ok(M.chapterLabel(book, row.book, 1).length > 0, row.book);
     if (row.cover) assert.ok(fs.statSync(path.join(root, "assets", "covers", path.basename(row.cover))).size > 100, `${row.book} cover`);
+  }
+});
+
+test("Christian classics keep their printed divisions and searchable passages", () => {
+  const M = loadModel();
+  for (const [id, part, label, phrase] of [
+    ["confessions", 8, "Book VIII", "take up and read"],
+    ["summa-prima-pars", 2, "Question 2. The Existence of God", "can be proved in five ways"],
+    ["kierkegaard", 2, "Diapsalmata", "what is a poet"],
+    ["wesley-sermons", 16, "Sermon XVI. The Means of Grace", "usual channels of his grace"]
+  ]) {
+    const book = read(`data/${id}/all.json`);
+    const hits = M.search(M.buildSearchIndex(book), `"${phrase}"`, {}, 20, book);
+    const hit = hits.find(row => row.chapter === part);
+    assert.ok(hit, id);
+    assert.equal(hit.reference, `${M.canonBook(id).name} · ${label} · ¶${hit.number}`);
+    for (const [i, paragraphs] of book.chapters.entries()) {
+      assert.ok(paragraphs.length, `${id} part ${i + 1}`);
+      const key = M.verseKey(id, i + 1, paragraphs.at(-1)[0]);
+      assert.equal(M.touchMark({}, "bookmarks", key, 1, 1000).bookmarks?.[key], 1, key);
+    }
   }
 });
 
