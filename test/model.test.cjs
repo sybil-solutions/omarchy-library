@@ -14,19 +14,19 @@ function loadModel() {
     "chapterCount", "chapterLabel", "referenceLabel", "canonBook", "canonReference",
     "nextChapter", "verseData", "chapterFlow", "flowHtml", "paginate", "plainText",
     "buildSearchIndex", "search", "touchMark", "touchPlace", "translationAbbrev",
-    "translationLanguage", "clamp", "partTitle", "verseKey"];
+    "translationLanguage", "clamp", "partTitle", "verseKey", "parseGutenberg"];
   vm.runInContext(fs.readFileSync(path.join(root, "Model.js"), "utf8") +
     `\nglobalThis.Model = { ${names.join(", ")} };`, sandbox);
   return sandbox.Model;
 }
 
-test("all 121 public-domain editions are complete plugin data", () => {
+test("all registry editions are complete plugin data", () => {
   const M = loadModel();
   const shelf = read("data/library.json");
-  assert.equal(M.CANON.length, 121);
-  assert.equal(shelf.books.length, 121);
-  assert.equal(M.TRANSLATIONS.length, 121);
-  assert.equal(new Set(shelf.books.map((book) => book.id)).size, 121);
+  assert.ok(shelf.books.length >= 122);
+  assert.equal(M.CANON.length, shelf.books.length);
+  assert.equal(M.TRANSLATIONS.length, shelf.books.length);
+  assert.equal(new Set(shelf.books.map((book) => book.id)).size, shelf.books.length);
   for (const row of shelf.books) {
     const book = read(`data/${row.id}/all.json`);
     assert.equal(M.hasBook(book, row.book), true, row.book);
@@ -36,6 +36,16 @@ test("all 121 public-domain editions are complete plugin data", () => {
     assert.ok(M.chapterLabel(book, row.book, 1).length > 0, row.book);
     if (row.cover) assert.ok(fs.statSync(path.join(root, row.cover)).size > 100, `${row.book} cover`);
   }
+});
+
+test("Project Gutenberg search responses become remote book rows", () => {
+  const M = loadModel();
+  const rows = M.parseGutenberg('{"results":[{"title":"The Scarlet Letter","author":"Nathaniel Hawthorne","language":"en","url":"https://www.gutenberg.org/ebooks/33","epubUrl":"https://www.gutenberg.org/ebooks/33.epub3.images","textUrl":"https://www.gutenberg.org/cache/epub/33/pg33.txt"}]}');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].title, "The Scarlet Letter");
+  assert.equal(rows[0].url, "https://www.gutenberg.org/ebooks/33");
+  assert.equal(M.parseGutenberg("not json").length, 0);
+  assert.equal(M.parseGutenberg('{"results":null}').length, 0);
 });
 
 test("reading flow, citations and whole-library search work", () => {

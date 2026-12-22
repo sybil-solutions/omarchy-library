@@ -1,6 +1,6 @@
 # Requested reading list: source and rights audit
 
-The requested reading list contains **51 new titles**, plus the existing La Vita Nuova: **52 unique works**. All **38** reading-list works with reusable complete English editions are included, and the Library now holds **121 complete English editions** after adding verified Project Gutenberg public-domain classics. The remaining **14** reading-list works are not accompanied by excerpts, summaries, generated covers, or protected mirrors.
+The requested reading list contains **51 new titles**, plus the existing La Vita Nuova: **52 unique works**. All **38** reading-list works with reusable complete English editions are included, and the Library now holds **122 complete English editions** after adding verified Project Gutenberg public-domain classics. The remaining **14** reading-list works are not accompanied by excerpts, summaries, generated covers, or protected mirrors.
 
 ## Complete local editions
 
@@ -96,6 +96,7 @@ The requested reading list contains **51 new titles**, plus the existing La Vita
 - **Pride and Prejudice** — Jane Austen: Public domain in the USA · CC0 edition contributions; [Public Domain Library](https://publicdomainlibrary.org/en/ebooks/pride-prejudice).
 - **The Queen of Spades** — Alexander Pushkin: Public domain in the USA · Project Gutenberg #23058; [Project Gutenberg #23058](https://www.gutenberg.org/ebooks/23058).
 - **Revelations of Divine Love — Comfortable Words for Christ’s Lovers** — Julian of Norwich: Public domain in the USA · 1911 Harford Amherst Short Text edition; [https://archive.org/details/comfortablewords00juliuoft](https://archive.org/details/comfortablewords00juliuoft).
+- **Resurrection** — Leo Tolstoy: Public domain in the USA · Project Gutenberg #1938; [Project Gutenberg #1938](https://www.gutenberg.org/ebooks/1938).
 - **La Vita Nuova** — Dante Alighieri: Public domain; [Project Gutenberg #41085](https://www.gutenberg.org/ebooks/41085).
 - **The Sandman** — E. T. A. Hoffmann: Public domain in the USA; [https://www.gutenberg.org/ebooks/31377](https://www.gutenberg.org/ebooks/31377).
 - **The Scarlet Letter** — Nathaniel Hawthorne: Public domain in the USA · Project Gutenberg #33; [Project Gutenberg #33](https://www.gutenberg.org/ebooks/33).

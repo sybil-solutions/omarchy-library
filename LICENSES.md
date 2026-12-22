@@ -2,7 +2,7 @@
 
 ## Scope
 
-The Library contains **121 complete English reading editions**, following the Bible reader's navigation and reading UI. Every book is stored locally with its source reference, licence, real cover assets, and reading-part structure. There are no summaries, excerpts, placeholder transcriptions, or machine translations.
+The Library contains **122 complete English reading editions**, following the Bible reader's navigation and reading UI. Every book is stored locally with its source reference, licence, real cover assets, and reading-part structure. There are no summaries, excerpts, placeholder transcriptions, or machine translations.
 
 Public-domain notices refer primarily to the United States. Check your local laws before downloading or redistributing a work. Standard Ebooks’ editorial contributions are CC0. Original image assets are downloaded from their named editions, not generated or replaced by screenshots.
 
@@ -854,6 +854,13 @@ Public-domain notices refer primarily to the United States. Check your local law
 - **Source:** [Standard Ebooks](https://standardebooks.org/ebooks/leo-tolstoy/short-fiction/various-translators)
 - **Licence:** Public-domain source text · CC0 edition contributions
 - **Coverage:** 1 reading parts; 5,183 words.
+
+### Resurrection — Leo Tolstoy
+
+- **Edition/translation:** Louise Maude (1899)
+- **Source:** [Project Gutenberg #1938](https://www.gutenberg.org/ebooks/1938)
+- **Licence:** Public domain in the USA · Project Gutenberg #1938
+- **Coverage:** 130 reading parts; 172,260 words.
 
 ## Typefaces
 
