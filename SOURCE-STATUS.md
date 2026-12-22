@@ -1,6 +1,6 @@
 # Requested reading list: source and rights audit
 
-The requested reading list contains **51 new titles**, plus the existing La Vita Nuova: **52 unique works**. All **38** reading-list works with reusable complete English editions are included, and the Library now holds **122 complete English editions** after adding verified Project Gutenberg public-domain classics. The remaining **14** reading-list works are not accompanied by excerpts, summaries, generated covers, or protected mirrors.
+The requested reading list contains **51 new titles**, plus the existing La Vita Nuova: **52 unique works**. All **38** reading-list works with reusable complete English editions are included, and the Library now holds **126 complete English editions** after adding verified Project Gutenberg public-domain classics. The remaining **14** reading-list works are not accompanied by excerpts, summaries, generated covers, or protected mirrors.
 
 ## Complete local editions
 
@@ -126,6 +126,11 @@ The requested reading list contains **51 new titles**, plus the existing La Vita
 - **Wuthering Heights** — Emily Brontë: Public domain in the USA · CC0 edition contributions; [Public Domain Library](https://publicdomainlibrary.org/en/ebooks/wuthering-heights).
 - **The Yellow Wallpaper** — Charlotte Perkins Gilman: Public domain in the USA · Project Gutenberg #1952; [https://www.gutenberg.org/ebooks/1952](https://www.gutenberg.org/ebooks/1952).
 - **The Young Tsar** — Leo Tolstoy: Public-domain source text · CC0 edition contributions; [Standard Ebooks](https://standardebooks.org/ebooks/leo-tolstoy/short-fiction/various-translators).
+
+- **Emma** — Jane Austen: Public domain in the USA · Project Gutenberg #158; [https://www.gutenberg.org/ebooks/158](https://www.gutenberg.org/ebooks/158).
+- **Little Women** — Louisa May Alcott: Public domain in the USA · Project Gutenberg #514; [https://www.gutenberg.org/ebooks/514](https://www.gutenberg.org/ebooks/514).
+- **The Hound of the Baskervilles** — Arthur Conan Doyle: Public domain in the USA · Project Gutenberg #2852; [https://www.gutenberg.org/ebooks/2852](https://www.gutenberg.org/ebooks/2852).
+- **Treasure Island** — Robert Louis Stevenson: Public domain in the USA · Project Gutenberg #120; [https://www.gutenberg.org/ebooks/120](https://www.gutenberg.org/ebooks/120).
 
 ## Not imported: permission or translation rights unavailable
 

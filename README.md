@@ -6,7 +6,7 @@ A quiet, typeset library in the Omarchy bar: full books set as pages instead of 
 
 ## Content
 
-122 complete public-domain and openly licensed editions, copied from the Library web collection at <https://library.sybilsolutions.ai/>:
+126 complete public-domain and openly licensed editions, copied from the Library web collection at <https://library.sybilsolutions.ai/>:
 
 - Fyodor Dostoevsky — *Notes from Underground*, *Crime and Punishment*, *The Brothers Karamazov*, *Demons*, *The Idiot*, *Poor Folk*, *White Nights*, *The Gambler*, *The Grand Inquisitor* and *The Dream of a Ridiculous Man*
 - Leo Tolstoy — *War and Peace*, *Anna Karenina*, *The Death of Ivan Ilyich*, *The Heavenly Christmas Tree*, *Where Love Is, God Is*, *The Young Tsar*, *A Confession*
@@ -41,7 +41,7 @@ o.bind("SUPER + CTRL + ALT + L", nil, "omarchy-shell shell toggle sero.library")
 Click the book mark in the bar to open the card; `f` turns it into a two-page full-screen spread. The first open starts at *Notes from Underground*.
 
 - **Pages** — each book is split into its original chapters or reading parts. Page turns carry into the next part, and each page has a hanging passage number and running folio. Source block quotes are set apart with an indented quote rule; italics, bold weights and small caps are preserved where the edition marks them.
-- **Library** — `c` lists all 122 books with covers, reading parts and *Continue reading*. Type to filter by title or author (`dostoevsky`, `dracula`); type a title with a part number (`dracula 12`) and Enter jumps there.
+- **Library** — `c` lists all 126 books with covers, reading parts and *Continue reading*. Type to filter by title or author (`dostoevsky`, `dracula`); type a title with a part number (`dracula 12`) and Enter jumps there.
 - **Search** — `/` searches the open book as you type. Every word must appear; use `"a phrase"` or `-excluded`. Results show a highlighted snippet; Enter jumps to the passage.
 - **Study** — select passages with `j`/`k` or a click, then `1`–`6` highlight, `0` clear, `b` bookmark, `n` note, `y` copy with its citation. A temporary landing highlight marks a search jump.
 - **Text and colours** — `+`/`-` (or `Ctrl` with wheel/pinch) change type size from 14 to 30 px, `Ctrl+0` returns to 18 px, `a` opens type controls, `o` switches between the library palette and the live Omarchy theme.
@@ -76,7 +76,7 @@ tools/test_desktop.sh   # private headless Wayland desktop; writes no live state
 omarchy agent look plugin .
 ```
 
-Tests cover all 122 editions, reading flow, search, marks, state mutation and real QML rendering/search interactions.
+Tests cover all 126 editions, reading flow, search, marks, state mutation and real QML rendering/search interactions.
 
 ## License
 

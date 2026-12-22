@@ -2,7 +2,7 @@
 
 ## Scope
 
-The Library contains **122 complete English reading editions**, following the Bible reader's navigation and reading UI. Every book is stored locally with its source reference, licence, real cover assets, and reading-part structure. There are no summaries, excerpts, placeholder transcriptions, or machine translations.
+The Library contains **126 complete English reading editions**, following the Bible reader's navigation and reading UI. Every book is stored locally with its source reference, licence, real cover assets, and reading-part structure. There are no summaries, excerpts, placeholder transcriptions, or machine translations.
 
 Public-domain notices refer primarily to the United States. Check your local laws before downloading or redistributing a work. Standard Ebooks’ editorial contributions are CC0. Original image assets are downloaded from their named editions, not generated or replaced by screenshots.
 
@@ -861,6 +861,34 @@ Public-domain notices refer primarily to the United States. Check your local law
 - **Source:** [Project Gutenberg #1938](https://www.gutenberg.org/ebooks/1938)
 - **Licence:** Public domain in the USA · Project Gutenberg #1938
 - **Coverage:** 130 reading parts; 172,260 words.
+
+### Emma — Jane Austen
+
+- **Edition/translation:** English original
+- **Source:** [https://www.gutenberg.org/ebooks/158](https://www.gutenberg.org/ebooks/158)
+- **Licence:** Public domain in the USA · Project Gutenberg #158
+- **Coverage:** 55 reading parts; 157,320 words.
+
+### Little Women — Louisa May Alcott
+
+- **Edition/translation:** English original
+- **Source:** [https://www.gutenberg.org/ebooks/514](https://www.gutenberg.org/ebooks/514)
+- **Licence:** Public domain in the USA · Project Gutenberg #514
+- **Coverage:** 47 reading parts; 185,675 words.
+
+### The Hound of the Baskervilles — Arthur Conan Doyle
+
+- **Edition/translation:** English original
+- **Source:** [https://www.gutenberg.org/ebooks/2852](https://www.gutenberg.org/ebooks/2852)
+- **Licence:** Public domain in the USA · Project Gutenberg #2852
+- **Coverage:** 15 reading parts; 59,018 words.
+
+### Treasure Island — Robert Louis Stevenson
+
+- **Edition/translation:** English original
+- **Source:** [https://www.gutenberg.org/ebooks/120](https://www.gutenberg.org/ebooks/120)
+- **Licence:** Public domain in the USA · Project Gutenberg #120
+- **Coverage:** 34 reading parts; 67,667 words.
 
 ## Typefaces
 
