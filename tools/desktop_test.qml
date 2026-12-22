@@ -31,6 +31,43 @@ ShellRoot {
       const r = test.reader
       return r && r.opened && r.stateLoaded && r.translation ? "yes" : "no"
     }
+    function prepareRecentRemoval(): string {
+      const r = test.reader
+      r.openLibrary(true)
+      const shelf = r.libraryView
+      const list = shelf.children.find(child => child.objectName === "libraryBooks")
+      list.positionViewAtBeginning()
+      const index = shelf.rows.findIndex(row => row.recent && row.id === r.book)
+      shelf.cursor = index
+      return index >= 0 ? "ok" : "missing recent book"
+    }
+    function removeRecent(): string {
+      const r = test.reader
+      const shelf = r.libraryView
+      const list = shelf.children.find(child => child.objectName === "libraryBooks")
+      const item = list.itemAtIndex(shelf.cursor)
+      const row = item && item.children.find(child => child.children.length > 0)
+      const button = row && row.children.find(child => child.objectName === "removeRecentButton")
+      if (!button || !button.visible) return "missing remove button"
+      const marks = r.store.bookmarks
+      const notes = r.store.notes
+      const highlights = r.store.highlights
+      const remaining = r.store.recent.filter(place => place.book !== r.book)
+      button.clicked()
+      return r.mode === "library" && r.book === "dracula" && r.chapter === 12
+        && JSON.stringify(r.store.recent) === JSON.stringify(remaining)
+        && r.store.bookmarks === marks && r.store.notes === notes && r.store.highlights === highlights
+        && shelf.indexOfBook(r.book) >= 0
+        && !shelf.rows.some(row => row.recent && row.id === r.book)
+        && shelf.selectable(shelf.cursor) ? "ok" : "unexpected state after removal"
+    }
+    function verifyRecentAfterRestart(): string {
+      const r = test.reader
+      if (r.book !== "dracula" || r.chapter !== 12 || r.store.recent.some(place => place.book === r.book))
+        return "removal did not survive restart"
+      r.goTo("dracula", 12, 0)
+      return r.store.recent[0].book === "dracula" ? "ok" : "explicit open did not restore recent entry"
+    }
     function renderView(view: string): string {
       const r = test.reader
       if (view === "reader") r.setMode("read")

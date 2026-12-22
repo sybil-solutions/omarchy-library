@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Commons
+import qs.Ui
 import "Model.js" as Model
 
 // The library shelf: every complete public-domain edition, grouped by
@@ -35,6 +36,7 @@ Item {
   property string digits: ""
 
   signal opened(string book, int chapter, int verse)
+  signal recentRemoved(string book)
   signal dismissed()
   signal focusGrid()
 
@@ -111,7 +113,7 @@ Item {
     if (library.query.trim() === "") {
       if (library.recent.length) {
         out.push({ type: "group", title: "Continue reading", count: -1, total: 0 });
-        for (var r = 0; r < Math.min(4, library.recent.length); r++) out.push(library.placeRow(library.recent[r], r === 0 ? "where you left off" : ""));
+        for (var r = 0; r < Math.min(4, library.recent.length); r++) out.push(library.placeRow(library.recent[r], r === 0 ? "where you left off" : "", true));
       }
       if (library.bookmarks.length) {
         out.push({ type: "group", title: "Bookmarks", count: -1, total: 0 });
@@ -121,7 +123,7 @@ Item {
     library.rows = out.concat(library.catalogRows(library.typedReference ? library.typedReference.book : library.query));
   }
 
-  function placeRow(place, note) {
+  function placeRow(place, note, recent) {
     var book = library.shelfBook(place.book);
     var meta = Model.canonBook(place.book);
     return {
@@ -129,6 +131,7 @@ Item {
       id: place.book,
       name: library.placeLabel(place.book, place.chapter),
       note: note,
+      recent: recent === true,
       author: book ? book.author : "",
       written: book ? book.written : "",
       chapter: place.chapter,
@@ -245,6 +248,27 @@ Item {
     }
   }
 
+  function removeRecent(index) {
+    if (!library.selectable(index) || !library.rows[index].recent) return;
+    var selected = library.row;
+    library.recentRemoved(library.rows[index].id);
+    if (!selected) return;
+
+    var next = library.rows.findIndex(function(row) {
+      return row.type === selected.type && row.id === selected.id && row.recent === selected.recent
+        && row.chapter === selected.chapter && row.verse === selected.verse;
+    });
+    if (next >= 0) { library.cursor = next; return; }
+
+    next = Math.min(library.cursor, library.rows.length - 1);
+    while (next < library.rows.length && !library.selectable(next)) next++;
+    if (next === library.rows.length) {
+      do { next--; } while (next >= 0 && !library.selectable(next));
+    }
+    library.cursor = next;
+    library.syncChapterCursor();
+  }
+
   // Enter in the field.
   function accept() {
     var typed = library.typedReference;
@@ -336,6 +360,10 @@ Item {
       if (event.key === Qt.Key_Escape) { library.back(); event.accepted = true; }
       else if (event.key === Qt.Key_Down) { library.moveCursor(1); event.accepted = true; }
       else if (event.key === Qt.Key_Up) { library.moveCursor(-1); event.accepted = true; }
+      else if (event.key === Qt.Key_Delete && library.row && library.row.recent) {
+        if (!event.isAutoRepeat) library.removeRecent(library.cursor);
+        event.accepted = true;
+      }
       else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) { library.accept(); event.accepted = true; }
       else if (event.key === Qt.Key_Tab || (event.key === Qt.Key_Right && field.cursorPosition === field.text.length && library.row && library.row.chapters > 1)) {
         if (library.row && library.row.chapters > 1) { library.pane = "chapters"; library.focusGrid(); }
@@ -425,7 +453,7 @@ Item {
 
         Column {
           x: Style.space(13)
-          width: parent.width - x - Style.space(8)
+          width: (removeButton.visible ? removeButton.x : parent.width) - x - Style.space(8)
           anchors.verticalCenter: parent.verticalCenter
           spacing: Style.space(3)
 
@@ -459,6 +487,26 @@ Item {
           hoverEnabled: true
           cursorShape: Qt.PointingHandCursor
           onClicked: library.openRow(entry.index)
+        }
+
+        PanelActionButton {
+          id: removeButton
+          objectName: "removeRecentButton"
+          visible: entry.modelData.recent === true
+          anchors.right: parent.right
+          anchors.rightMargin: Style.space(4)
+          anchors.verticalCenter: parent.verticalCenter
+          size: Style.space(32)
+          iconText: "×"
+          fontFamily: library.theme.ui
+          fontSize: library.theme.heading
+          foreground: library.theme.soft
+          hoverColor: library.theme.accent
+          tooltipText: "Remove from Continue reading (Delete)"
+          Accessible.role: Accessible.Button
+          Accessible.name: "Remove from Continue reading"
+          Accessible.onPressAction: library.removeRecent(entry.index)
+          onClicked: library.removeRecent(entry.index)
         }
       }
     }

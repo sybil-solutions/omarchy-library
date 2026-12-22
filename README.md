@@ -41,7 +41,7 @@ o.bind("SUPER + CTRL + ALT + L", nil, "omarchy-shell shell toggle sero.library")
 Click the book mark in the bar to open the card; `f` turns it into a two-page full-screen spread. The first open starts at *Notes from Underground*.
 
 - **Pages** — each book is split into its original chapters or reading parts. Page turns carry into the next part, and each page has a hanging passage number and running folio. Source block quotes are set apart with an indented quote rule; italics, bold weights and small caps are preserved where the edition marks them.
-- **Library** — `c` lists all 121 books with covers, reading parts and *Continue reading*. Type to filter by title or author (`dostoevsky`, `dracula`); type a title with a part number (`dracula 12`) and Enter jumps there.
+- **Library** — `c` lists all 121 books with covers, reading parts and *Continue reading*. Type to filter by title or author (`dostoevsky`, `dracula`); type a title with a part number (`dracula 12`) and Enter jumps there. To remove a book from *Continue reading*, click **×** beside it or select the row and press **Delete**.
 - **Search** — `/` searches the open book as you type. Every word must appear; use `"a phrase"` or `-excluded`. Results show a highlighted snippet; Enter jumps to the passage.
 - **Study** — select passages with `j`/`k` or a click, then `1`–`6` highlight, `0` clear, `b` bookmark, `n` note, `y` copy with its citation. A temporary landing highlight marks a search jump.
 - **Text and colours** — `+`/`-` (or `Ctrl` with wheel/pinch) change type size from 14 to 30 px, `Ctrl+0` returns to 18 px, `a` opens type controls, `o` switches between the library palette and the live Omarchy theme.
