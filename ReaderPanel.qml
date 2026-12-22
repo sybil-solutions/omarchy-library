@@ -274,7 +274,7 @@ Panel {
     var wanted = root.pending;
     root.pending = null;
     if (wanted && wanted.book === data.id) root.place(wanted.book, wanted.chapter, wanted.verse, "");
-    else root.place(data.id, root.chapter, root.selectedVerse, "");
+    else root.place(data.id, root.chapter, root.selectedVerse, "", true);
   }
 
   function rebuild() {
@@ -300,7 +300,7 @@ Panel {
   })
 
   // ---- Moving through a book -----------------------------------------
-  function place(bookId, chapterNumber, verseNumber, landing) {
+  function place(bookId, chapterNumber, verseNumber, landing, restoring) {
     if (!root.translation || root.translation.id !== bookId) return;
     var count = Math.max(1, Model.chapterCount(root.translation, bookId));
     var target = Model.clamp(chapterNumber || 1, 1, count);
@@ -311,7 +311,7 @@ Panel {
     root.editingNote = false;
     pages.landing = landing || "";
     if (stays && root.selectedVerse > 0) pages.showVerse(root.selectedVerse);
-    root.noteRecent();
+    if (!restoring) root.noteRecent();
     root.rebuild();
     root.saveSoon();
   }
@@ -1140,6 +1140,9 @@ Panel {
               bookmarks: root.bookmarkList
               seen: ({})
               onOpened: function(bookId, chapterNumber, verseNumber) { root.goTo(bookId, chapterNumber, verseNumber); }
+              onRecentRemoved: function(bookId) {
+                root.update({ recent: root.store.recent.filter(function(place) { return place.book !== bookId; }) });
+              }
               onDismissed: root.setMode("read")
               onFocusGrid: root.focusKeys()
             }

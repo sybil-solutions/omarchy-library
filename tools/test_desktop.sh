@@ -56,6 +56,24 @@ for view in reader library search card-results card-keys type fullscreen dracula
   sleep 0.7
   grim -o HEADLESS-1 "shots/$view.png"
 done
+result=$(panel prepareRecentRemoval)
+[[ $result == ok ]] || { echo "prepareRecentRemoval failed: $result" >&2; cat panel.log >&2; exit 1; }
+sleep 0.3
+grim -o HEADLESS-1 shots/continue-reading.png
+result=$(panel removeRecent)
+[[ $result == ok ]] || { echo "removeRecent failed: $result" >&2; cat panel.log >&2; exit 1; }
+sleep 0.5
+kill "$app"
+wait "$app" || true
+quickshell --no-color -p "$PWD/config" >>panel.log 2>&1 &
+app=$!
+for i in {1..120}; do
+  if [[ $(panel ready 2>/dev/null || true) == yes ]]; then break; fi
+  kill -0 "$app" 2>/dev/null || break
+  sleep 0.1
+done
+result=$(panel verifyRecentAfterRestart)
+[[ $result == ok ]] || { echo "verifyRecentAfterRestart failed: $result" >&2; cat panel.log >&2; exit 1; }
 if grep -E 'ERROR|TypeError|ReferenceError|Binding loop|WARN.*(ReaderPanel|Library|LibraryField|Pages|SearchView|KeysView|TypeMenu|Pill|Book|Caps|Theme)\.qml' panel.log >&2; then exit 1; fi
 if cmp -s shots/reader.png shots/library.png ||
    cmp -s shots/reader.png shots/search.png ||
