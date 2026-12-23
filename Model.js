@@ -1920,14 +1920,14 @@ function shelfMatchRank(book, query, groupTitle) {
     : foldShelfText(query).split(/\s+/).filter(function(word) { return word.length > 0; });
   if (!tokens.length) return 3;
   var core = foldShelfText([book.title, book.author, book.book].join(" "));
-  var primary = foldShelfText([book.title, book.author, book.book, book.translator].join(" "));
+  var translator = foldShelfText(book.translator);
   var secondary = foldShelfText([book.group, groupTitle, lengthBucket(book.words)].join(" "));
   var tier = 3;
   for (var t = 0; t < tokens.length; t++) {
     var token = tokens[t];
     if (!token) continue;
     if (core.indexOf(token) >= 0) continue;
-    if (primary.indexOf(token) >= 0) {
+    if (translator.indexOf(token) >= 0) {
       if (tier > 2) tier = 2;
       continue;
     }
