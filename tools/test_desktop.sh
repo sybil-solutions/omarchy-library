@@ -49,6 +49,23 @@ for i in {1..120}; do
   sleep 0.1
 done
 if [[ $(panel ready 2>/dev/null || true) != yes ]]; then cat panel.log >&2; exit 1; fi
+expect_ok() {
+  local result
+  result=$(panel "$@")
+  [[ $result == ok ]] || { echo "$* failed: $result" >&2; cat panel.log >&2; exit 1; }
+}
+expect_ok queueBooks
+sleep 0.7
+expect_ok verifyBook vita-nuova 2 rossetti
+expect_ok returnToLoadedBook
+panel closeReader >/dev/null
+sleep 0.25
+panel openReader >/dev/null
+sleep 0.7
+expect_ok verifyBook vita-nuova 3 rossetti
+panel openDracula >/dev/null
+sleep 0.7
+expect_ok verifyBook dracula 7 dracula
 for view in reader library search card-results card-keys type fullscreen dracula divine divine-click quote quote-show keys \
     library-filter search-results search-open library-goto goto-open highlight note light-shelf theme; do
   result=$(panel renderView "$view")

@@ -42,8 +42,9 @@ Panel {
   property string translationId: "notes-underground"
   property var translation: null
   property string loadingId: ""
-  property bool loading: false
   property string loadError: ""
+  readonly property bool loading: loadError === "" && (loadingId !== "" || pending !== null)
+    && (!translation || translation.id !== translationId)
   property string book: "notes-underground"
   property int chapter: 1
   property int selectedVerse: 0
@@ -172,7 +173,7 @@ Panel {
       }
     }
     root.store = next;
-    root.translationId = next.last.book;
+    root.translationId = Model.canonBook(next.last.book).edition;
     root.book = next.last.book;
     root.chapter = next.last.chapter;
     root.selectedVerse = next.last.verse;
@@ -216,65 +217,69 @@ Panel {
 
   // ---- Loading an edition --------------------------------------------
   function ensureTranslation() {
-    if (!root.storageReady && !root.alwaysLoad) return;
+    if (!root.stateLoaded || (!root.storageReady && !root.alwaysLoad)) return;
     if (root.translation && root.translation.id === root.translationId) {
       root.rebuild();
       return;
     }
-    if (root.loading && root.loadingId === root.translationId) return;
-    root.loading = true;
+    // Keep one file read in flight. A new target replaces pending, not the read.
+    if (root.loadingId !== "") return;
     root.loadError = "";
     root.loadingId = root.translationId;
-    bookFile.path = root.dataPath(root.translationId);
+    var path = root.dataPath(root.loadingId);
+    if (bookFile.path === path) bookFile.reload();
+    else bookFile.path = path;
   }
 
   FileView {
     id: bookFile
+    preload: true
     printErrors: false
     onLoaded: {
+      if (root.loadingId !== root.translationId) {
+        root.finishBookLoad(null, "");
+        return;
+      }
       var parsed = null;
       try { parsed = JSON.parse(text()); }
       catch (e) {
-        root.loadError = "This book’s text could not be read.";
-        console.warn("Library: invalid JSON for", root.translationId, String(e));
+        console.warn("Library: invalid JSON for", root.loadingId, String(e));
+        root.finishBookLoad(null, "This book’s text could not be read.");
+        return;
       }
-      if (parsed) root.adopt(parsed);
-      else { root.loading = false; root.loadingId = ""; }
+      root.finishBookLoad(parsed, "");
     }
     onLoadFailed: {
-      root.loading = false;
-      root.loadingId = "";
-      root.loadError = "Could not open this book from the local library.";
-      console.warn("Library: failed to load", root.translationId, root.dataPath(root.translationId));
+      root.finishBookLoad(null, "Could not open this book from the local library.");
     }
   }
 
-  function adopt(data) {
-    if (!data || !Array.isArray(data.books) || !Array.isArray(data.chapters)) {
-      root.loading = false; root.loadingId = "";
-      console.warn("Library: invalid edition schema for", root.translationId);
+  function finishBookLoad(data, error) {
+    var requested = root.loadingId;
+    root.loadingId = "";
+    if (requested === "") return;
+    if (requested !== root.translationId) {
+      if (!root.translation || root.translation.id !== root.translationId)
+        Qt.callLater(root.ensureTranslation);
       return;
     }
-    if (String(data.id) !== root.translationId) {
-      root.loading = false; root.loadingId = "";
-      console.warn("Library: edition id mismatch", root.translationId, data.id);
-      return;
+    if (!error && (!data || data.id !== requested || !Array.isArray(data.books) || !Array.isArray(data.chapters))) {
+      error = "This book’s text could not be read.";
     }
-    if (!Model.hasBook(data, root.translationId)) {
-      root.loading = false;
-      root.loadingId = "";
-      root.loadError = "This edition is missing from the library data.";
-      console.warn("Library: missing book model for", root.translationId);
+    var wanted = root.pending;
+    var bookId = wanted ? wanted.book : root.book;
+    if (!error && !Model.hasBook(data, bookId)) {
+      error = "This edition is missing from the library data.";
+    }
+    if (error) {
+      root.loadError = error;
+      console.warn("Library: failed to load", requested, error);
       return;
     }
     root.translation = data;
-    root.loading = false;
-    root.loadingId = "";
-    root.loadError = "";
-    var wanted = root.pending;
     root.pending = null;
-    if (wanted && wanted.book === data.id) root.place(wanted.book, wanted.chapter, wanted.verse, "");
-    else root.place(data.id, root.chapter, root.selectedVerse, "");
+    if (wanted) root.place(bookId, wanted.chapter, wanted.verse, "");
+    else root.place(bookId, root.chapter, root.selectedVerse, "");
   }
 
   function rebuild() {
@@ -301,7 +306,7 @@ Panel {
 
   // ---- Moving through a book -----------------------------------------
   function place(bookId, chapterNumber, verseNumber, landing) {
-    if (!root.translation || root.translation.id !== bookId) return;
+    if (!root.translation || !Model.hasBookLoaded(root.translation.id, bookId)) return;
     var count = Math.max(1, Model.chapterCount(root.translation, bookId));
     var target = Model.clamp(chapterNumber || 1, 1, count);
     var stays = pages.ready && root.book === bookId && root.chapter === target;
@@ -317,17 +322,15 @@ Panel {
   }
 
   function goTo(bookId, chapterNumber, verseNumber) {
-    if (!Model.canonBook(bookId)) return;
+    var book = Model.canonBook(bookId);
+    if (!book) return;
     root.remember();
     root.setMode("read");
-    var wanted = root.pending || { book: bookId, chapter: chapterNumber || 1, verse: verseNumber || 0 };
+    var wanted = { book: bookId, chapter: chapterNumber || 1, verse: verseNumber || 0 };
     root.pending = wanted;
-    if (!root.translation || root.translation.id !== bookId) {
-      root.translationId = bookId;
-      root.book = bookId;
-      root.chapter = chapterNumber || 1;
-      root.selectedVerse = verseNumber || 0;
-      root.loading = false;
+    root.translationId = book.edition;
+    root.loadError = "";
+    if (!root.translation || root.translation.id !== root.translationId) {
       root.ensureTranslation();
       return;
     }
@@ -1074,6 +1077,7 @@ Panel {
 
             Pages {
               id: pages
+              visible: !root.loading && root.loadError === "" && pages.ready
               anchors.fill: parent
               anchors.topMargin: Style.space(root.fullscreen ? 40 : 26)
               anchors.bottomMargin: Style.space(root.fullscreen ? 18 : 8)

@@ -27,6 +27,30 @@ ShellRoot {
 
   IpcHandler {
     target: "libraryTest"
+    function queueBooks(): string {
+      const r = test.reader
+      const book = r.book
+      r.goTo("war-peace", 2, 0)
+      r.goTo("vita-nuova", 2, 0)
+      return r.loading && !r.pageView.visible && r.book === book ? "ok" : "reader changed before the new book was ready"
+    }
+    function verifyBook(book: string, chapter: int, edition: string): string {
+      const r = test.reader
+      return r.opened && !r.loading && !r.loadError && r.book === book && r.translation.id === edition
+        && r.chapter === chapter && r.pageView.ready && r.pageView.visible ? "ok" : JSON.stringify({
+          book: r.book, chapter: r.chapter, edition: r.translation.id, target: r.translationId,
+          loading: r.loadingId, error: r.loadError, ready: r.pageView.ready, visible: r.pageView.visible
+        })
+    }
+    function returnToLoadedBook(): string {
+      const r = test.reader
+      r.goTo("dracula", 1, 0)
+      r.goTo("vita-nuova", 3, 0)
+      return !r.loading && r.book === "vita-nuova" && r.chapter === 3 ? "ok" : "return to loaded book was ignored"
+    }
+    function closeReader(): void { test.reader.close() }
+    function openReader(): void { test.reader.open() }
+    function openDracula(): void { test.reader.goTo("dracula", 7, 0) }
     function ready(): string {
       const r = test.reader
       return r && r.opened && r.stateLoaded && r.translation ? "yes" : "no"
@@ -55,7 +79,7 @@ ShellRoot {
       }
       else if (view === "goto-open") {
         r.libraryView.accept()
-        return r.mode === "read" && r.book === "dracula" && r.chapter === 12 ? "ok" : "failed"
+        return r.mode === "read" && r.translationId === "dracula" ? "ok" : "failed"
       }
       else if (view === "highlight") {
         r.handleMove(0, 1); r.handleText("3", 0)
