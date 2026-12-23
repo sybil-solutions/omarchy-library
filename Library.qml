@@ -46,7 +46,7 @@ Item {
     return null;
   }
   function fold(value) {
-    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return Model.foldShelfText(value);
   }
   function placeLabel(id, chapter) {
     var book = library.shelfBook(id);
@@ -56,20 +56,7 @@ Item {
     return part && part !== title ? title + " · " + part : title;
   }
   // What Enter would open when the field holds a title followed by a part.
-  readonly property var typedReference: {
-    var match = library.query.trim().match(/^(.*\D)\s*(\d+)\s*$/);
-    if (!match) return null;
-    var wanted = library.fold(match[1].trim());
-    var number = parseInt(match[2], 10);
-    var list = library.shelf.books || [];
-    for (var i = 0; i < list.length; i++) {
-      var book = list[i];
-      if (library.fold(book.title) !== wanted && library.fold(book.book) !== wanted
-          && library.fold(book.author) !== wanted) continue;
-      if (number >= 1 && number <= book.parts) return { book: book.book, chapter: number, verse: 0 };
-    }
-    return null;
-  }
+  readonly property var typedReference: Model.resolveShelfReference(library.shelf.books, library.query)
 
   function selectable(index) {
     return index >= 0 && index < rows.length && (rows[index].type === "book" || rows[index].type === "place");
@@ -77,31 +64,55 @@ Item {
 
   function catalogRows(query) {
     var tokens = library.fold(query).split(/\s+/).filter(function(word) { return word.length > 0; });
-    var out = [];
     var groups = library.shelf.groups || [];
     var books = library.shelf.books || [];
+    var sections = [];
     for (var g = 0; g < groups.length; g++) {
       var group = groups[g];
       var matched = [];
+      var topRank = 0;
       for (var i = 0; i < books.length; i++) {
         var book = books[i];
         if (book.groupId !== group.id) continue;
-        var haystack = library.fold([book.title, book.author, book.book, book.translator].join(" "));
-        var ok = true;
-        for (var t = 0; t < tokens.length; t++) if (haystack.indexOf(tokens[t]) < 0) { ok = false; break; }
-        if (!ok) continue;
+        var rank = Model.shelfMatchRank(book, tokens, group.title);
+        if (rank <= 0) continue;
+        if (rank > topRank) topRank = rank;
         matched.push({
-          type: "book", id: book.book,
-          name: book.title, author: book.author, written: book.written,
-          chapters: book.parts, first: 1, available: true, rank: 3,
-          via: book.book, viaAbbrev: "", group: group.title, section: "",
-          cover: book.cover, description: book.description || "",
-          translator: book.translator || "", source: book.sourceUrl || ""
+          rank: rank,
+          order: matched.length,
+          row: {
+            type: "book", id: book.book,
+            name: book.title, author: book.author, written: book.written,
+            chapters: book.parts, first: 1, available: true, rank: rank,
+            via: book.book, viaAbbrev: "", group: group.title, section: "",
+            cover: book.cover, description: book.description || "",
+            translator: book.translator || "", source: book.sourceUrl || ""
+          }
         });
       }
       if (!matched.length) continue;
-      out.push({ type: "group", id: group.id, title: group.title, count: matched.length, total: matched.length });
-      out = out.concat(matched);
+      if (tokens.length > 0) {
+        matched.sort(function(a, b) {
+          return b.rank - a.rank || a.order - b.order;
+        });
+      }
+      sections.push({
+        group: group,
+        rows: matched.map(function(item) { return item.row; }),
+        topRank: topRank,
+        order: sections.length
+      });
+    }
+    if (tokens.length > 0) {
+      sections.sort(function(a, b) {
+        return b.topRank - a.topRank || a.order - b.order;
+      });
+    }
+    var out = [];
+    for (var s = 0; s < sections.length; s++) {
+      var section = sections[s];
+      out.push({ type: "group", id: section.group.id, title: section.group.title, count: section.rows.length, total: section.rows.length });
+      out = out.concat(section.rows);
     }
     return out;
   }
@@ -327,7 +338,7 @@ Item {
     anchors.leftMargin: library.inset
     anchors.rightMargin: recentButton.visible ? Style.space(12) : library.inset
     anchors.topMargin: Style.space(library.compact ? 12 : 22)
-    placeholderText: library.narrow ? "Title or author" : "Find a book by title or author"
+    placeholderText: library.narrow ? "Title, author, or length" : "Find a book by title, author, or length"
     hint: library.typedReference ? "Enter  ·  " + library.placeLabel(library.typedReference.book, library.typedReference.chapter)
       : text === "" ? "Try “dracula 12”" : ""
     onActiveFocusChanged: if (activeFocus) library.pane = "list"
@@ -470,7 +481,7 @@ Item {
     width: parent.width - library.inset * 2
     horizontalAlignment: Text.AlignHCenter
     textFormat: Text.PlainText
-    text: "No books found. Try another title or author."
+    text: "No books found. Try another title, author, or length."
     color: library.theme.muted
     font.family: library.theme.ui
     font.pixelSize: library.theme.heading
@@ -535,6 +546,19 @@ Item {
         font.pixelSize: library.theme.body
         wrapMode: Text.Wrap
         maximumLineCount: library.compact ? 1 : 2
+        elide: Text.ElideRight
+      }
+
+      Text {
+        visible: text !== ""
+        width: parent.width
+        textFormat: Text.PlainText
+        text: library.edition && library.edition.words > 0
+          ? [Model.readingTimeLabel(library.edition.words), Model.lengthBucket(library.edition.words)].filter(Boolean).join("  ·  ")
+          : ""
+        color: library.theme.muted
+        font.family: library.theme.ui
+        font.pixelSize: library.theme.caption
         elide: Text.ElideRight
       }
 
